@@ -11,6 +11,7 @@ use Rector\Instanceof_\Rector\Ternary\FlipNegatedTernaryInstanceofRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitSelfCallRector;
 use Rector\PHPUnit\CodeQuality\Rector\Class_\PreferPHPUnitThisCallRector;
 use Rector\Set\ValueObject\LevelSetList;
+use RectorLaravel\AbstractRector as LaravelRector;
 
 return RectorConfig::configure()
     ->withPhpSets()
@@ -21,6 +22,7 @@ return RectorConfig::configure()
         CatchExceptionNameMatchingTypeRector::class,
         LocallyCalledStaticMethodToNonStaticRector::class,
         ExplicitNullableObjectInstanceRector::class,
+        LaravelRector::class, // skips every RectorLaravel rule: crash without Illuminate
     ])
     ->withRules([
         FlipNegatedTernaryInstanceofRector::class,
